@@ -22,6 +22,8 @@ public class MainMenu extends javax.swing.JFrame
 
     public MainMenu(Controller controller)
     {
+        //tiene que ir despues del initComponents si se crea antes el boton no existiria
+        //constructor del controller
         this.controller = controller;
         initComponents();
         getContentPane().setComponentZOrder(jAddButton, 0);
@@ -29,6 +31,9 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().setComponentZOrder(jDeleteButton, 0);
         getContentPane().setComponentZOrder(jListButton, 0);
         getContentPane().setComponentZOrder(jExitButton, 0);
+
+        getContentPane().setComponentZOrder(jResetEmployees, 0);
+   
         setLocationRelativeTo(null);
         setTitle("Employee Manager");
     }
@@ -53,6 +58,7 @@ public class MainMenu extends javax.swing.JFrame
         jListButton = new javax.swing.JButton();
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
+        jResetEmployees = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -118,6 +124,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jExitButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
+
+        jResetEmployees.setText("Reset Employees");
+        jResetEmployees.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jResetEmployeesActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jResetEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 403, 150, 40));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -209,6 +223,35 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jAddButtonActionPerformed
 
+    private void jResetEmployeesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jResetEmployeesActionPerformed
+        // TODO add your handling code here:
+        
+        //this -> la ventana sale encima del MainMenu. El primer texto es la pregunta,
+        //el segundo es el titulo de la ventanita. YES_NO que salgan los botones yes o no
+        //  EL option = guarda el boton que pulso el usuario
+       try{
+           
+           int option = JOptionPane.showConfirmDialog(this, "Sure?", "Reset Employees", JOptionPane.YES_NO_OPTION);
+           
+           if(option != JOptionPane.YES_OPTION)
+           return;
+           
+           JOptionPane.showMessageDialog(this, controller.resetEmployees() ? "Reset Employees susccessfully" : "List employees empty");          
+
+           
+       }
+       catch (SQLException e) {
+           
+           showError("reset", e);
+           
+           
+       }
+        
+        
+        
+        
+    }//GEN-LAST:event_jResetEmployeesActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -297,6 +340,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jResetEmployees;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
     // End of variables declaration//GEN-END:variables
