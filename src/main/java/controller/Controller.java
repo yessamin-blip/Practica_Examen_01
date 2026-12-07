@@ -16,6 +16,8 @@ public class Controller
 
     public void addEmployee(Employee employee) throws SQLException
     {
+        
+        
         dao.addEmployee(employee);
     }
 
