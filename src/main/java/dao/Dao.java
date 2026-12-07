@@ -17,4 +17,7 @@ public interface Dao
     boolean resetEmployees() throws SQLException;
     
     List<Employee>searchByName (String name) throws SQLException;
-}
+    
+    int countEmployees() throws SQLException;
+    
+ }

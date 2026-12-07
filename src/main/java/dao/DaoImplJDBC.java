@@ -128,6 +128,26 @@ public class DaoImplJDBC implements Dao
     return employees;
     
     }
+    
+    public int countEmployees() throws SQLException{
+        
+        String query = "SELECT COUNT(*) FROM employees";
+        
+        try(Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
+            
+            ResultSet rs = ps.executeQuery();
+            
+            if(rs.next()){
+                return rs.getInt(1); 
+            }
+            
+            return 0;
+        }
+        
+        
+        
+        
+    }
 
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException

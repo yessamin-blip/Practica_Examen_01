@@ -47,6 +47,11 @@ public class Controller
  
         
     }
+    
+    public int countEmployees() throws SQLException{
+        
+        return dao.countEmployees();
+    }
 
     public void exit()
     {
