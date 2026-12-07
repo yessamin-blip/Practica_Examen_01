@@ -143,11 +143,34 @@ public class DaoImplJDBC implements Dao
             
             return 0;
         }
+       
+    }
+    
+    public List<Employee> greaterSalary(double salary) throws SQLException{
         
+          List<Employee> employees = new ArrayList<>();
         
+         String query = "SELECT id, name, age, email, department, salary FROM employees WHERE salary > ?";
         
+         try( Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
+             
+            ps.setDouble(1, salary);
+            
+            ResultSet rs = ps.executeQuery();
+            
+            
+            while(rs.next()){
+                
+                 employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+            }
+            
+         }          
+             
+        return employees;
         
     }
+            
 
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException

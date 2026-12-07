@@ -52,7 +52,11 @@ public class Controller
         
         return dao.countEmployees();
     }
-
+    
+    public List<Employee> greaterSalary (double salary) throws SQLException{
+        
+        return dao.greaterSalary(salary);
+    }
     public void exit()
     {
         System.exit(0);

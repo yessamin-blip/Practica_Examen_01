@@ -62,11 +62,11 @@ public class MainMenu extends javax.swing.JFrame
         jResetEmployees = new javax.swing.JButton();
         jSearchByName = new javax.swing.JButton();
         jCountButton = new javax.swing.JButton();
+        jGreaterSalaryButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 540, 130));
 
         jAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/NewEmployeeButton.png"))); // NOI18N
         getContentPane().add(jAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 180, 70));
@@ -151,6 +151,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jCountButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 460, 150, 30));
+
+        jGreaterSalaryButton.setText("Search Salary");
+        jGreaterSalaryButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jGreaterSalaryButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jGreaterSalaryButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 370, 160, 30));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -310,6 +318,37 @@ public class MainMenu extends javax.swing.JFrame
         
     }//GEN-LAST:event_jCountButtonActionPerformed
 
+    private void jGreaterSalaryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jGreaterSalaryButtonActionPerformed
+        // TODO add your handling code here:
+      try{
+          
+          String text = JOptionPane.showInputDialog(this, "Enter minimum salary:");
+          
+          if(text == null) return;
+          
+          double salary = Double.parseDouble(text);
+          
+          String result = "";
+          
+          for(Employee employee: controller.greaterSalary(salary))
+          {
+              result = result + employee + "/n";
+          }
+          if(result.isEmpty()){
+              JOptionPane.showMessageDialog(this, "No employees with salary greater than " + salary);
+          }
+          else{
+              JOptionPane.showMessageDialog(this, result);
+          }     
+      }
+      catch(NumberFormatException e){
+          showInvalidNumber();
+      }
+      catch (SQLException e){
+          showError("list", e);
+      }
+    }//GEN-LAST:event_jGreaterSalaryButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -396,6 +435,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JButton jDeleteButton;
     private javax.swing.JLabel jExit;
     private javax.swing.JButton jExitButton;
+    private javax.swing.JButton jGreaterSalaryButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
