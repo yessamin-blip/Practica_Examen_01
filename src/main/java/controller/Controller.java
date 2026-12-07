@@ -35,6 +35,11 @@ public class Controller
     {
         return dao.listEmployees();
     }
+    
+    public boolean resetEmployees() throws SQLException{
+        
+        return dao.resetEmployees();
+    }
 
     public void exit()
     {
