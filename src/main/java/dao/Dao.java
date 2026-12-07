@@ -15,4 +15,6 @@ public interface Dao
     List<Employee> listEmployees() throws SQLException;
     
     boolean resetEmployees() throws SQLException;
+    
+    List<Employee>searchByName (String name) throws SQLException;
 }

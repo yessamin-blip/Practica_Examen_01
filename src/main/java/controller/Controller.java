@@ -40,6 +40,13 @@ public class Controller
         
         return dao.resetEmployees();
     }
+    
+    public List<Employee> searchByName(String name) throws SQLException{
+        
+        return dao.searchByName(name);
+ 
+        
+    }
 
     public void exit()
     {

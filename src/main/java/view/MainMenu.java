@@ -33,6 +33,7 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().setComponentZOrder(jExitButton, 0);
 
         getContentPane().setComponentZOrder(jResetEmployees, 0);
+        getContentPane().setComponentZOrder(jSearchByName, 0);
    
         setLocationRelativeTo(null);
         setTitle("Employee Manager");
@@ -59,6 +60,7 @@ public class MainMenu extends javax.swing.JFrame
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
         jResetEmployees = new javax.swing.JButton();
+        jSearchByName = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -131,7 +133,15 @@ public class MainMenu extends javax.swing.JFrame
                 jResetEmployeesActionPerformed(evt);
             }
         });
-        getContentPane().add(jResetEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 403, 150, 40));
+        getContentPane().add(jResetEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 390, 150, 40));
+
+        jSearchByName.setText("Search");
+        jSearchByName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jSearchByNameActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jSearchByName, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 440, 150, 40));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -243,14 +253,39 @@ public class MainMenu extends javax.swing.JFrame
        catch (SQLException e) {
            
            showError("reset", e);
-           
-           
+                 
        }
-        
-        
-        
+    
         
     }//GEN-LAST:event_jResetEmployeesActionPerformed
+
+    private void jSearchByNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSearchByNameActionPerformed
+        // TODO add your handling code here:
+        
+         try
+        {
+            String name = JOptionPane.showInputDialog(this, "Enter the Name:");
+            if (name == null) return;
+            
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : controller.searchByName(name))
+            {
+                sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", email: ").append(employee.getEmail())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(this, sb.length() > 0 ? sb.toString() : "There are no employees in the database.");
+        }
+          
+        catch (SQLException e){
+     
+            showError("No employees in the data base", e);
+        }
+    }//GEN-LAST:event_jSearchByNameActionPerformed
 
     private Employee requestEmployee(int id, boolean update)
     {
@@ -341,6 +376,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
     private javax.swing.JButton jResetEmployees;
+    private javax.swing.JButton jSearchByName;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
     // End of variables declaration//GEN-END:variables
