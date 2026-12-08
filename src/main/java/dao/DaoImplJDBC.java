@@ -35,6 +35,7 @@ public class DaoImplJDBC implements Dao
                         + "name VARCHAR(50), "
                         + "age INT, "
                         + "email VARCHAR(100),"
+                        + "phone VARCHAR(50),"
                         + "department VARCHAR(50), "
                         + "salary DOUBLE)");
             }
@@ -46,7 +47,7 @@ public class DaoImplJDBC implements Dao
     @Override
     public void addEmployee(Employee employee) throws SQLException
     {
-        String query = "INSERT INTO employees (name, age, email, department, salary) VALUES (?, ?, ?, ?, ?)";
+        String query = "INSERT INTO employees (name, age, email, phone, department, salary) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
             assignData(ps, employee);
@@ -57,11 +58,11 @@ public class DaoImplJDBC implements Dao
     @Override
     public boolean updateEmployee(Employee employee) throws SQLException
     {
-        String query = "UPDATE employees SET name=?, age=?, email=?, department=?, salary=? WHERE id=?";
+        String query = "UPDATE employees SET name=?, age=?, email=?, phone=?, department=?, salary=? WHERE id=?";
         try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
             assignData(ps, employee);
-            ps.setInt(6, employee.getId());
+            ps.setInt(7, employee.getId());
             return ps.executeUpdate() > 0;
         }
     }
@@ -82,13 +83,13 @@ public class DaoImplJDBC implements Dao
     {
         List<Employee> employees = new ArrayList<>();
         try (Connection con = connect();
-                PreparedStatement ps = con.prepareStatement("SELECT id, name, email,  age, department, salary FROM employees");
+                PreparedStatement ps = con.prepareStatement("SELECT id, name, email, phone,  age, department, salary FROM employees");
                 ResultSet rs = ps.executeQuery())
         {
             while (rs.next())
             {
                 employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+                        rs.getInt("age"), rs.getString("email"), rs.getString("phone"),rs.getString("department"), rs.getDouble("salary")));
             }
         }
         return employees;
@@ -111,7 +112,7 @@ public class DaoImplJDBC implements Dao
      
     List<Employee> employees = new ArrayList<>();
     
-    String query = "SELECT id, name, age, email, department, salary FROM employees WHERE name = ?";
+    String query = "SELECT id, name, age, email, phone, department, salary FROM employees WHERE name = ?";
     
     try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
         
@@ -121,7 +122,7 @@ public class DaoImplJDBC implements Dao
         while(rs.next()){
             
             employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+                        rs.getInt("age"), rs.getString("email"), rs.getString("phone"), rs.getString("department"), rs.getDouble("salary")));
             }
         }
     
@@ -150,7 +151,7 @@ public class DaoImplJDBC implements Dao
         
           List<Employee> employees = new ArrayList<>();
         
-         String query = "SELECT id, name, age, email, department, salary FROM employees WHERE salary > ?";
+         String query = "SELECT id, name, age, email, phone, department, salary FROM employees WHERE salary > ?";
         
          try( Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
              
@@ -162,7 +163,7 @@ public class DaoImplJDBC implements Dao
             while(rs.next()){
                 
                  employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+                        rs.getInt("age"), rs.getString("email"), rs.getString("phone"), rs.getString("department"), rs.getDouble("salary")));
             }
             
          }          
@@ -178,7 +179,8 @@ public class DaoImplJDBC implements Dao
         ps.setString(1, employee.getName());
         ps.setInt(2, employee.getAge());
         ps.setString(3, employee.getEmail());
-        ps.setString(4, employee.getDepartment());
-        ps.setDouble(5, employee.getSalary());
+        ps.setString(4, employee.getPhone());
+        ps.setString(5, employee.getDepartment());
+        ps.setDouble(6, employee.getSalary());
     }
 }

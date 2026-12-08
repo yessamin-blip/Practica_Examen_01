@@ -198,6 +198,7 @@ public class MainMenu extends javax.swing.JFrame
                         .append(", Name: ").append(employee.getName())
                         .append(", Age: ").append(employee.getAge())
                         .append(", email: ").append(employee.getEmail())
+                        .append(", phone: ").append(employee.getPhone())
                         .append(", Department: ").append(employee.getDepartment())
                         .append(", Salary: ").append(employee.getSalary())
                         .append("\n");
@@ -291,6 +292,7 @@ public class MainMenu extends javax.swing.JFrame
                         .append(", Name: ").append(employee.getName())
                         .append(", Age: ").append(employee.getAge())
                         .append(", email: ").append(employee.getEmail())
+                        .append(", phone: ").append(employee.getPhone())
                         .append(", Department: ").append(employee.getDepartment())
                         .append(", Salary: ").append(employee.getSalary())
                         .append("\n");
@@ -358,11 +360,13 @@ public class MainMenu extends javax.swing.JFrame
         int numericAge = Integer.parseInt(age);
         String email =JOptionPane.showInputDialog(this, update ? "New email: " : "Enter the employee email:");
         if(email == null) return null;
+        String phone =JOptionPane.showInputDialog(this, update ? "New phone: " : "Enter the employee phone:");
+        if(phone == null) return null;
         String department = JOptionPane.showInputDialog(this, update ? "New department:" : "Enter the employee department:");
         if (department == null) return null;
         String salary = JOptionPane.showInputDialog(this, update ? "New salary:" : "Enter the employee salary:");
         if (salary == null) return null;
-        return new Employee(id, name, numericAge, email, department, Double.parseDouble(salary));
+        return new Employee(id, name, numericAge, email, phone, department, Double.parseDouble(salary));
     }
 
     private void showInvalidNumber()

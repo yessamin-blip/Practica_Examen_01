@@ -5,9 +5,9 @@ public class Employee extends Person
     private String department;
     private double salary;
 
-    public Employee(int id, String name, int age, String email, String department, double salary)
+    public Employee(int id, String name, int age, String email, String phone, String department, double salary)
     {
-        super(id, name, age, email);
+        super(id, name, age, email, phone);
         this.department = department;
         this.salary = salary;
     }
