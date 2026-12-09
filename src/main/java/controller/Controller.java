@@ -62,6 +62,11 @@ public class Controller
         
         return dao.searchById(id);
     }
+    
+    public List<Employee> searchByDepa(String deparment) throws SQLException{
+        
+        return dao.searchByDepa(deparment);
+    }
     public void exit()
     {
         System.exit(0);

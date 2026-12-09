@@ -24,6 +24,8 @@ public interface Dao
     
     List<Employee> searchById(int id) throws SQLException;
     
+    List<Employee> searchByDepa(String department) throws SQLException;
+    
             
     
  }
