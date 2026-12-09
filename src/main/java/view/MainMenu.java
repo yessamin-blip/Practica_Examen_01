@@ -68,6 +68,7 @@ public class MainMenu extends javax.swing.JFrame
         jSearchId = new javax.swing.JButton();
         jSearchDepa = new javax.swing.JButton();
         jOrderBySalary = new javax.swing.JButton();
+        jAverage = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
@@ -189,7 +190,15 @@ public class MainMenu extends javax.swing.JFrame
                 jOrderBySalaryActionPerformed(evt);
             }
         });
-        getContentPane().add(jOrderBySalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 360, 130, 30));
+        getContentPane().add(jOrderBySalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 360, 140, 40));
+
+        jAverage.setText("Average Salary");
+        jAverage.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jAverageActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jAverage, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 410, 130, 40));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -472,6 +481,22 @@ public class MainMenu extends javax.swing.JFrame
         
     }//GEN-LAST:event_jOrderBySalaryActionPerformed
 
+    private void jAverageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jAverageActionPerformed
+        // TODO add your handling code here:
+        try{
+            
+            double avg = controller.average();
+            
+            new Average(this,true, avg).setVisible(true);
+        }
+        catch (SQLException e){
+            
+            showError("avg", e);
+        }
+        
+        
+    }//GEN-LAST:event_jAverageActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -554,6 +579,7 @@ public class MainMenu extends javax.swing.JFrame
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
+    private javax.swing.JButton jAverage;
     private javax.swing.JLabel jBackground;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jCountButton;

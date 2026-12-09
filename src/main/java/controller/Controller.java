@@ -73,6 +73,12 @@ public class Controller
         return dao.orderBySalary();
         
     }
+    
+    public double average() throws SQLException{
+        
+        return dao.average();
+    }
+    
     public void exit()
     {
         System.exit(0);

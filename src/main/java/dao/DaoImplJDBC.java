@@ -238,6 +238,22 @@ public class DaoImplJDBC implements Dao
         
         return employees;
     }
+    
+    public double average() throws SQLException{
+        
+        String query = "SELECT AVG(salary) FROM employees";
+        
+        try(Connection con = connect(); PreparedStatement ps= con.prepareStatement(query)){
+            
+            ResultSet rs = ps.executeQuery();
+            
+             if(rs.next()){
+                 return rs.getDouble(1);
+             }
+        }
+        
+        return 0;
+    }
 
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException
