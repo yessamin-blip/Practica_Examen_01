@@ -21,6 +21,9 @@ public interface Dao
     int countEmployees() throws SQLException;
     
     List<Employee> greaterSalary( double salary) throws SQLException;
+    
+    List<Employee> searchById(int id) throws SQLException;
+    
             
     
  }

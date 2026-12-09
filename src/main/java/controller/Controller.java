@@ -57,6 +57,11 @@ public class Controller
         
         return dao.greaterSalary(salary);
     }
+    
+    public List<Employee> searchById (int id) throws SQLException{
+        
+        return dao.searchById(id);
+    }
     public void exit()
     {
         System.exit(0);

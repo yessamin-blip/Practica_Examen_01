@@ -34,6 +34,7 @@ public class MainMenu extends javax.swing.JFrame
 
         getContentPane().setComponentZOrder(jResetEmployees, 0);
         getContentPane().setComponentZOrder(jSearchByName, 0);
+        getContentPane().setComponentZOrder(jSearchId, 0);
    
         setLocationRelativeTo(null);
         setTitle("Employee Manager");
@@ -48,6 +49,7 @@ public class MainMenu extends javax.swing.JFrame
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jAdd = new javax.swing.JLabel();
         jAddButton = new javax.swing.JButton();
@@ -63,7 +65,10 @@ public class MainMenu extends javax.swing.JFrame
         jSearchByName = new javax.swing.JButton();
         jCountButton = new javax.swing.JButton();
         jGreaterSalaryButton = new javax.swing.JButton();
+        jSearchId = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
+
+        jButton1.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -159,6 +164,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jGreaterSalaryButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 370, 160, 30));
+
+        jSearchId.setText("Search ID");
+        jSearchId.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jSearchIdActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jSearchId, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 410, 160, 30));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -351,6 +364,37 @@ public class MainMenu extends javax.swing.JFrame
       }
     }//GEN-LAST:event_jGreaterSalaryButtonActionPerformed
 
+    private void jSearchIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSearchIdActionPerformed
+        // TODO add your handling code here:
+        
+        
+        try{
+            String id = JOptionPane.showInputDialog(this, "Enter ID: ");
+            if (id  == null) return;
+            
+            StringBuilder sb = new StringBuilder();
+            
+            for(Employee employee : controller.searchById(Integer.parseInt(id))){
+                
+                      sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", email: ").append(employee.getEmail())
+                        .append(", phone: ").append(employee.getPhone())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+                
+            }
+            
+            JOptionPane.showMessageDialog(this, sb.length()> 0 ? sb.toString() : "There are no employees in the database");
+        }
+        catch (SQLException e){
+            
+            showError("No employees in the database", e);
+        }
+    }//GEN-LAST:event_jSearchIdActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -434,6 +478,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
     private javax.swing.JLabel jBackground;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jCountButton;
     private javax.swing.JLabel jDelete;
     private javax.swing.JButton jDeleteButton;
@@ -445,6 +490,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JButton jListButton;
     private javax.swing.JButton jResetEmployees;
     private javax.swing.JButton jSearchByName;
+    private javax.swing.JButton jSearchId;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
     // End of variables declaration//GEN-END:variables
