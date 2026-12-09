@@ -67,6 +67,7 @@ public class MainMenu extends javax.swing.JFrame
         jGreaterSalaryButton = new javax.swing.JButton();
         jSearchId = new javax.swing.JButton();
         jSearchDepa = new javax.swing.JButton();
+        jOrderBySalary = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
@@ -181,6 +182,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jSearchDepa, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 450, 140, 30));
+
+        jOrderBySalary.setText("Order by Salary");
+        jOrderBySalary.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jOrderBySalaryActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jOrderBySalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 360, 130, 30));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -404,6 +413,8 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jSearchIdActionPerformed
 
+    
+    
     private void jSearchDepaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSearchDepaActionPerformed
         // TODO add your handling code here:
         
@@ -434,6 +445,32 @@ public class MainMenu extends javax.swing.JFrame
             showError("no employees", e);
         }
     }//GEN-LAST:event_jSearchDepaActionPerformed
+
+    private void jOrderBySalaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jOrderBySalaryActionPerformed
+        // TODO add your handling code here:
+         try
+        {
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : controller.orderBySalary())
+            {
+                sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", email: ").append(employee.getEmail())
+                        .append(", phone: ").append(employee.getPhone())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(this, sb.length() > 0 ? sb.toString() : "There are no employees in the database.");
+        }
+        catch (SQLException e)
+        {
+            showError("list", e);
+        }
+        
+        
+    }//GEN-LAST:event_jOrderBySalaryActionPerformed
 
     private Employee requestEmployee(int id, boolean update)
     {
@@ -528,6 +565,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jOrderBySalary;
     private javax.swing.JButton jResetEmployees;
     private javax.swing.JButton jSearchByName;
     private javax.swing.JButton jSearchDepa;

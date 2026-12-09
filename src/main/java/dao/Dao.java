@@ -26,6 +26,7 @@ public interface Dao
     
     List<Employee> searchByDepa(String department) throws SQLException;
     
+    List<Employee> orderBySalary() throws SQLException;
             
     
  }

@@ -67,6 +67,12 @@ public class Controller
         
         return dao.searchByDepa(deparment);
     }
+    
+    public List<Employee> orderBySalary() throws SQLException{
+        
+        return dao.orderBySalary();
+        
+    }
     public void exit()
     {
         System.exit(0);

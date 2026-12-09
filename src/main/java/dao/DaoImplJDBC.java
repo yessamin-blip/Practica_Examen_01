@@ -217,6 +217,27 @@ public class DaoImplJDBC implements Dao
         
         return employees; 
     }
+    
+    public List<Employee> orderBySalary() throws SQLException{
+        
+        List<Employee> employees = new ArrayList<>();
+        
+        String query = "SELECT id, name, age, email, phone, department, salary FROM employees ORDER BY salary DESC";
+        
+        try (Connection con = connect(); PreparedStatement ps= con.prepareStatement(query)){
+            
+            ResultSet rs = ps.executeQuery();
+            
+            while(rs.next()){
+                
+                employees.add(new Employee(rs.getInt("id"), rs.getString("name"), rs.getInt("age"), rs.getString("email"),
+                rs.getString("phone"),rs.getString("department"),rs.getDouble("salary")));
+            }
+            
+        }
+        
+        return employees;
+    }
 
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException
@@ -228,4 +249,6 @@ public class DaoImplJDBC implements Dao
         ps.setString(5, employee.getDepartment());
         ps.setDouble(6, employee.getSalary());
     }
+
+  
 }
