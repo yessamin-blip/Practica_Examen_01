@@ -504,6 +504,7 @@ public class MainMenu extends javax.swing.JFrame
         String age = JOptionPane.showInputDialog(this, update ? "New age:" : "Enter the employee age:");
         if (age == null) return null;
         int numericAge = Integer.parseInt(age);
+        if(numericAge <18 || numericAge>65){ showInvalidNumber(); return null; }
         String email =JOptionPane.showInputDialog(this, update ? "New email: " : "Enter the employee email:");
         if(email == null) return null;
         String phone =JOptionPane.showInputDialog(this, update ? "New phone: " : "Enter the employee phone:");
