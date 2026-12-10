@@ -51,6 +51,7 @@ public class MainMenu extends javax.swing.JFrame
 
         jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
         jAdd = new javax.swing.JLabel();
         jAddButton = new javax.swing.JButton();
         jUpdate = new javax.swing.JLabel();
@@ -70,6 +71,7 @@ public class MainMenu extends javax.swing.JFrame
         jOrderBySalary = new javax.swing.JButton();
         jAverage = new javax.swing.JButton();
         jDeleteByDp = new javax.swing.JButton();
+        jRaiseSalary = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
@@ -208,6 +210,15 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jDeleteByDp, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 300, 150, 50));
+
+        jRaiseSalary.setText("Raise by department");
+        jRaiseSalary.setToolTipText("");
+        jRaiseSalary.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jRaiseSalaryActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jRaiseSalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 260, 150, 40));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -527,6 +538,29 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jDeleteByDpActionPerformed
 
+    private void jRaiseSalaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRaiseSalaryActionPerformed
+        // TODO add your handling code here:
+        
+        try{
+            
+            String department = JOptionPane.showInputDialog(this, "Enter the departmen: ");
+            
+            String amount = JOptionPane.showInputDialog(this, "Enter the amount:");
+            
+            if(amount == null){
+                
+                showInvalidNumber();
+            }
+            
+            JOptionPane.showMessageDialog(this, controller.raiseSalary(department, Integer.parseInt(amount)) ? "Raise salary sucessfully" : "No employees in the department");
+        }
+        
+        catch( SQLException e){
+            
+            showError("Invalid dates", e);
+        }
+    }//GEN-LAST:event_jRaiseSalaryActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -608,6 +642,7 @@ public class MainMenu extends javax.swing.JFrame
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.Box.Filler filler1;
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
     private javax.swing.JButton jAverage;
@@ -624,6 +659,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
     private javax.swing.JButton jOrderBySalary;
+    private javax.swing.JButton jRaiseSalary;
     private javax.swing.JButton jResetEmployees;
     private javax.swing.JButton jSearchByName;
     private javax.swing.JButton jSearchDepa;

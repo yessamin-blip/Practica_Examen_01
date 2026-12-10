@@ -84,6 +84,12 @@ public class Controller
     return dao.deleteByDp(department);
 }
     
+    public boolean raiseSalary (String department, int raise) throws  SQLException{
+        
+        return dao.raiseSalary(department, raise);
+        
+    }
+    
     public void exit()
     {
         System.exit(0);

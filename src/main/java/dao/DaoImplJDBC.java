@@ -269,6 +269,23 @@ public class DaoImplJDBC implements Dao
             
         }
     }
+    
+    public boolean raiseSalary(String department, int raise) throws SQLException{
+        
+        String query = "UPDATE employees SET salary = salary + (salary * ? / 100) WHERE department = ?";
+        
+        try(Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
+            
+            ps.setInt(1, raise);
+            
+            ps.setString(2, department);
+            
+            return ps.executeUpdate() > 0;
+            
+        }
+        
+        
+    }
 
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException

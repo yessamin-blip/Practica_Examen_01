@@ -33,7 +33,7 @@ public interface Dao
     
     boolean deleteByDp (String department) throws SQLException; 
     
-    
+    boolean raiseSalary(String department, int raise) throws SQLException;
     
     
             
