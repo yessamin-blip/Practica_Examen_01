@@ -31,6 +31,11 @@ public interface Dao
     double average() throws SQLException; 
     
     
+    boolean deleteByDp (String department) throws SQLException; 
+    
+    
+    
+    
             
     
  }

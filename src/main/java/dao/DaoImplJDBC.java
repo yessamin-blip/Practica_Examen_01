@@ -254,6 +254,21 @@ public class DaoImplJDBC implements Dao
         
         return 0;
     }
+    
+    public boolean deleteByDp (String department) throws SQLException{
+        
+        String query = "DELETE FROM employees WHERE department = ?";
+        
+        try(Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
+            
+            
+            ps.setString(1, department);
+            return ps.executeUpdate() > 0;
+            
+
+            
+        }
+    }
 
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException

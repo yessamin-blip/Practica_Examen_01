@@ -79,6 +79,11 @@ public class Controller
         return dao.average();
     }
     
+    public boolean deleteByDp(String department) throws SQLException{
+    
+    return dao.deleteByDp(department);
+}
+    
     public void exit()
     {
         System.exit(0);

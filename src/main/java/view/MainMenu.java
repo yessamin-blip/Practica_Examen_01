@@ -69,6 +69,7 @@ public class MainMenu extends javax.swing.JFrame
         jSearchDepa = new javax.swing.JButton();
         jOrderBySalary = new javax.swing.JButton();
         jAverage = new javax.swing.JButton();
+        jDeleteByDp = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
@@ -199,6 +200,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jAverage, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 410, 130, 40));
+
+        jDeleteByDp.setText("Delete by department ");
+        jDeleteByDp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jDeleteByDpActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jDeleteByDp, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 300, 150, 50));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -497,6 +506,27 @@ public class MainMenu extends javax.swing.JFrame
         
     }//GEN-LAST:event_jAverageActionPerformed
 
+    private void jDeleteByDpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDeleteByDpActionPerformed
+        // TODO add your handling code here:
+        
+        
+        try{
+            
+            String department = JOptionPane.showInputDialog(this, "Enter the department: ");
+            
+            
+            if(department == null) return;
+            
+            JOptionPane.showMessageDialog(this, controller.deleteByDp(department) ? "Employees delete successfully" : "No employees in the database");
+
+        }
+        
+        catch( SQLException e){
+            
+            showError("Delete ", e);
+        }
+    }//GEN-LAST:event_jDeleteByDpActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -586,6 +616,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JButton jCountButton;
     private javax.swing.JLabel jDelete;
     private javax.swing.JButton jDeleteButton;
+    private javax.swing.JButton jDeleteByDp;
     private javax.swing.JLabel jExit;
     private javax.swing.JButton jExitButton;
     private javax.swing.JButton jGreaterSalaryButton;
